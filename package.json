@@ -1,13 +1,14 @@
+
 {
   "name": "iceman-hacker-bot",
   "version": "1.0.0",
   "private": true,
-  "description": "ICEMAN- HACKER BOT starter project",
-  "main": "src/index.js",
+  "description": "ICEMAN- HACKER BOT",
+  "main": "index.js",
   "scripts": {
-    "start": "node src/index.js",
-    "dev": "node --watch src/index.js",
-    "pair": "node src/pair.js"
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "pair": "node pair.js"
   },
   "engines": {
     "node": ">=20"
