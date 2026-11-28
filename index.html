@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07110e">
+<title>ICEMAN- HACKER BOT</title>
+<style>
+:root{--bg:#07110e;--panel:#0d1b16;--panel2:#10231b;--line:#1d3a2d;--green:#35e58b;--muted:#9bb3a6;--text:#e9fff2;--red:#ff6b6b;--yellow:#ffd166}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#123322 0,transparent 35%),var(--bg);color:var(--text);font:15px system-ui,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.sidebar{background:#08140f;border-right:1px solid var(--line);padding:22px 15px;position:sticky;top:0;height:100vh}.brand{display:flex;gap:11px;align-items:center;padding:4px 8px 22px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#39ef91,#087a49);display:grid;place-items:center;color:#03140c;font-weight:900;font-size:21px}.brand b{display:block;font-size:15px;letter-spacing:.5px}.brand small{color:var(--green)}.navlabel{font-size:10px;color:#6f9380;letter-spacing:1.6px;padding:16px 10px 7px}.nav button{width:100%;border:0;background:transparent;color:#a9c3b4;text-align:left;padding:11px 12px;border-radius:10px;margin:2px 0;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#153526;color:var(--green)}.main{padding:25px;max-width:1450px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}.top h1{font-size:clamp(21px,4vw,30px);margin:0}.top p{color:var(--muted);margin:5px 0 0}.status{border:1px solid var(--line);padding:8px 12px;border-radius:30px;color:var(--yellow);font-size:12px}.status:before{content:"●";color:var(--yellow);margin-right:7px}.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:15px;min-width:0}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:27px;margin:7px 0}.green{color:var(--green)}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 12px}.sectionhead h2{font-size:18px;margin:0}.btn{border:1px solid var(--line);background:#153526;color:var(--green);border-radius:10px;padding:10px 14px}.btn.primary{background:var(--green);color:#062013;border-color:var(--green);font-weight:700}.btn.danger{color:#ff9999;background:#351919;border-color:#5b2929}.btn:active{transform:scale(.98)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.field{display:flex;flex-direction:column;gap:7px;margin:12px 0;flex:1;min-width:180px}.field label{color:#b9d1c3;font-size:13px}.field input,.field select,.field textarea,input,select,textarea{background:#07140e;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px;width:100%;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}.notice{border-left:3px solid var(--yellow);padding:10px 13px;background:#251f10;color:#e9d9a9;border-radius:7px;font-size:13px;margin:12px 0}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#153526;color:var(--green);font-size:11px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:500px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600}.empty{padding:22px;text-align:center;color:var(--muted)}.commandgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cmd{background:#091710;border:1px solid var(--line);border-radius:10px;padding:11px}.cmd b{color:var(--green)}.cmd small{display:block;color:var(--muted);margin-top:4px}.switchline{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}input[type=checkbox]{width:19px;height:19px;accent-color:var(--green)}.qrbox{width:170px;height:170px;background:#f5fff8;color:#173326;border-radius:12px;display:grid;place-items:center;margin:15px auto;font-size:13px;text-align:center;padding:20px}.footer{color:#6f9380;font-size:12px;text-align:center;padding:25px}.mobilebar{display:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.commandgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.app{display:block}.sidebar{position:fixed;z-index:5;top:auto;bottom:0;left:0;right:0;width:100%;height:auto;padding:7px;border-right:0;border-top:1px solid var(--line);background:#08140f}.brand,.navlabel{display:none}.nav{display:flex;overflow-x:auto;gap:4px}.nav button{flex:0 0 auto;width:auto;padding:10px;font-size:11px;display:flex;flex-direction:column;gap:3px}.main{padding:18px 14px 95px}.top{align-items:flex-start}.status{font-size:10px}.grid{gap:9px}.card{padding:14px}.commandgrid{grid-template-columns:1fr 1fr}.sectionhead{margin-top:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">I</div><div><b>ICEMAN- HACKER BOT</b><small>CONTROL CENTER</small></div></div>
+ <div class="navlabel">MAIN MENU</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="overview">▦<span>Overview</span></button>
+  <button data-page="pairing">⌁<span>Pairing</span></button>
+  <button data-page="commands">⌘<span>Commands</span></button>
+  <button data-page="admins">♙<span>Admins</span></button>
+  <button data-page="groups">♧<span>Groups</span></button>
+  
+  <button data-page="security">◇<span>Security</span></button>
+  <button data-page="logs">≡<span>Activity</span></button>
+  <button data-page="settings">⚙<span>Settings</span></button>
+ </nav>
+</aside>
+<main class="main">
+ <header class="top"><div><h1 id="pageTitle">Dashboard overview</h1><p>Manage your WhatsApp bot from one place.</p></div><div class="status">LIVE SERVER</div></header>
+
+<section class="page active" id="overview">
+ <div class="grid">
+  <div class="card stat"><small>WhatsApp connection</small><strong class="green" id="botStatus">Checking</strong><span class="muted">Live server health</span></div>
+  <div class="card stat"><small>Commands</small><strong>200</strong><span class="muted">Registered commands</span></div>
+  <div class="card stat"><small>Owner accounts</small><strong>1</strong><span class="muted">Configured owner</span></div>
+  <div class="card stat"><small>Unique visitors</small><strong id="uniqueVisitors">—</strong><span class="muted">Counted by server</span></div>
+  <div class="card stat"><small>People online</small><strong id="activeVisitors">—</strong><span class="muted">Live estimate</span></div>
+ </div>
+ <div class="sectionhead"><h2>Quick actions</h2></div>
+ <div class="card row"><button class="btn primary" onclick="showPage('pairing')">Connect WhatsApp</button><button class="btn" onclick="showPage('commands')">Browse commands</button><button class="btn" onclick="showPage('security')">Security</button></div>
+ <div class="card"><h2>Welcome to ICEMAN</h2><p class="muted">Live visitor statistics and service health are read from the Node.js server. WhatsApp pairing is performed privately from the server terminal.</p><div class="notice">Pairing codes and WhatsApp session files are sensitive. Keep them private and never commit them to GitHub.</div></div>
+</section>
+
+<section class="page" id="pairing">
+ <div class="card"><h2>WhatsApp pairing code</h2>
+ <p class="muted">The owner number is configured on the server. No QR code is used.</p>
+ <div class="notice">For security, pairing codes are generated in the private server terminal, not exposed on a public website. On the server run <b>npm run pair</b>, then type <b>connect admin</b>. WhatsApp generates the actual code for your configured owner number.</div>
+ <div class="field"><label>Configured owner number</label><input value="Loaded securely from BOT_OWNER on server" readonly></div>
+ <div class="pill">Pairing code is private · QR disabled</div>
+ </div>
+</section>
+
+<section class="page" id="commands">
+ <div class="sectionhead"><h2>Command manager</h2><input id="cmdSearch" style="max-width:210px" placeholder="Search commands..." oninput="filterCommands()"></div>
+ <div class="card"><p class="muted">Example command catalogue. Enable/disable controls are visual previews until connected to the backend.</p><div class="commandgrid" id="commandGrid"></div></div>
+</section>
+
+<section class="page" id="admins">
+ <div class="card"><h2>Owner account</h2>
+ <p class="muted">The owner number is loaded by the bot backend from the BOT_OWNER environment variable.</p>
+ <div class="pill">Owner: +233550381372</div>
+ <div class="notice">Admin add/remove management is not exposed on this webpage yet. This avoids pretending that local browser changes are real server permissions.</div>
+ </div>
+</section>
+
+<section class="page" id="groups">
+ <div class="card"><h2>Group moderation</h2>
+ <p class="muted">Group moderation controls are not enabled in this build. The bot must be a group administrator before it can perform permitted moderation actions.</p>
+ <div class="notice">No fake switches are shown. Group welcome messages, anti-spam and moderation settings need server-side storage and authorization before activation.</div>
+ </div>
+</section>
+
+<section class="page" id="security">
+ <div class="card"><h2>Security & privacy</h2>
+ <div class="switchline"><span>Private pairing flow</span><span class="pill">Recommended</span></div>
+ <div class="switchline"><span>Owner-only critical settings</span><span class="pill">Required</span></div>
+ <div class="switchline"><span>Hide session credentials from logs</span><span class="pill">Required</span></div>
+ <div class="switchline"><span>Rate-limit commands</span><span class="pill">Recommended</span></div>
+ <div class="notice">Never commit .env files, WhatsApp session folders, pairing codes, or API keys to a public repository. Use environment variables and secure persistent storage on your hosting platform.</div>
+ </div>
+</section>
+
+<section class="page" id="logs">
+ <div class="card"><h2>Activity logs</h2>
+ <p class="muted">Live WhatsApp event logs are not yet connected to this page. Server operational messages are available in your private hosting logs.</p>
+ </div>
+</section>
+
+<section class="page" id="settings">
+ <div class="card"><h2>Server configuration</h2>
+ <p class="muted">Set configuration values in Render environment variables or your private local .env file.</p>
+ <ul><li><b>BOT_OWNER</b> — your WhatsApp number in international format</li><li><b>BOT_PREFIX</b> — command prefix, normally a dot</li><li><b>SESSION_DIR</b> — persistent WhatsApp session directory</li><li><b>DATA_DIR</b> — persistent visitor-statistics directory</li></ul>
+ <div class="notice">AI API settings have been removed from this website. Add any AI provider credentials as private environment variables when you are ready to implement the AI backend.</div>
+ </div>
+</section>
+<div class="footer">ICEMAN- HACKER BOT · Live server dashboard<br>Visitor analytics use a random browser ID; the server does not store visitor IP addresses.</div>
+</main></div>
+<script>
+const pages={overview:"Dashboard overview",pairing:"WhatsApp pairing",commands:"Command manager",admins:"Owner & admins",groups:"Group controls",security:"Security & privacy",logs:"Activity logs",settings:"General settings"};
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));document.getElementById("pageTitle").textContent=pages[id]||"Dashboard";window.scrollTo(0,0)}
+document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)showPage(b.dataset.page)});
+const commands=[
+[".menu","Show all available commands"],
+[".help","Show command help"],
+[".ping","Check bot response"],
+[".alive","Check bot status"],
+[".owner","Show bot owner contact"],
+[".about","About ICEMAN- HACKER BOT"],
+[".botinfo","Show bot information"],
+[".runtime","Show bot uptime"],
+[".speed","Check response speed"],
+[".support","Show support information"],
+[".rules","Show group rules"],
+[".report","Send a report to admins"],
+[".feedback","Send feedback to the bot owner"],
+[".status","Show service status"],
+[".prefix","Show command prefix"],
+[".language","Show available bot languages"],
+[".time","Show current server time"],
+[".date","Show current server date"],
+[".source","Show project information"],
+[".version","Show bot version"],
+[".public","Request public bot mode"],
+[".private","Request private bot mode"],
+[".adminonly","Restrict commands to admins"],
+[".mode","Show or change bot mode"],
+[".addadmin","Add an administrator"],
+[".deladmin","Remove an administrator"],
+[".listadmin","List administrators"],
+[".promote","Promote an eligible group member"],
+[".demote","Demote a group administrator"],
+[".lockbot","Lock administrative settings"],
+[".unlockbot","Unlock administrative settings"],
+[".setprefix","Set the command prefix"],
+[".setname","Set bot display name"],
+[".setbio","Set bot description"],
+[".maintenance","Toggle maintenance notice"],
+[".restartinfo","Show restart instructions"],
+[".backupinfo","Show backup status"],
+[".permissions","Show command permissions"],
+[".allowcmd","Allow a command for a role"],
+[".denycmd","Restrict a command for a role"],
+[".groupinfo","Show group information"],
+[".grouplink","Show group invite link when permitted"],
+[".groupname","Show group name"],
+[".groupdesc","Show group description"],
+[".setgroupname","Update group name with permission"],
+[".setgroupdesc","Update group description with permission"],
+[".welcome","Configure welcome messages"],
+[".goodbye","Configure goodbye messages"],
+[".setwelcome","Set welcome message"],
+[".setgoodbye","Set goodbye message"],
+[".antilink","Configure link moderation"],
+[".antispam","Configure spam moderation"],
+[".antibadword","Configure word-filter moderation"],
+[".warn","Warn a member"],
+[".warnings","Show member warnings"],
+[".clearwarn","Clear warnings with admin permission"],
+[".tagall","Mention group members when appropriate"],
+[".admins","List group administrators"],
+[".members","Show member count"],
+[".poll","Create a group poll"],
+[".ai","Ask the configured AI assistant"],
+[".ask","Ask a question"],
+[".explain","Explain a topic"],
+[".summarize","Summarize text you provide"],
+[".translate","Translate supplied text"],
+[".grammar","Check grammar"],
+[".rewrite","Rewrite supplied text"],
+[".write","Draft text from your instructions"],
+[".caption","Create a caption"],
+[".bio","Draft a profile bio"],
+[".story","Create an original short story"],
+[".poem","Create an original poem"],
+[".quiz","Create a learning quiz"],
+[".math","Explain a maths problem"],
+[".coder","Explain code"],
+[".debug","Help troubleshoot code"],
+[".reviewcode","Review code for quality"],
+[".regex","Explain a regular expression"],
+[".flashcards","Create study flashcards"],
+[".clearai","Clear the current AI chat context"],
+[".sticker","Create a sticker from media you may use"],
+[".toimage","Convert an eligible sticker to an image"],
+[".tosticker","Convert an eligible image to a sticker"],
+[".toaudio","Convert supported media to audio when available"],
+[".tomp3","Convert permitted media to MP3"],
+[".tourl","Create a temporary link for media you own or may share"],
+[".getdp","Show an accessible profile picture"],
+[".groupdp","Show an accessible group picture"],
+[".setgroupdp","Set group picture with permission"],
+[".calc","Calculate an expression"],
+[".shortlink","Shorten a URL using a configured service"],
+[".qr","Create a QR code from supplied text"],
+[".readqr","Read a QR code from an uploaded image"],
+[".weatherhelp","Explain how to check a weather forecast"],
+[".unit","Convert common measurement units"],
+[".cyber","Learn cybersecurity fundamentals"],
+[".ethicalhack","Learn authorized ethical hacking concepts"],
+[".cyberroadmap","Show a beginner cybersecurity learning roadmap"],
+[".network","Learn networking fundamentals"],
+[".ipinfo","Explain public IP information and privacy"],
+[".dns","Explain DNS concepts"],
+[".http","Explain HTTP and HTTPS"],
+[".linux","Learn Linux basics"],
+[".termux","Learn safe Termux usage"],
+[".python","Learn Python programming"],
+[".websec","Learn web security fundamentals"],
+[".owasp","Explain OWASP web security risks"],
+[".phishing","Learn to recognize phishing"],
+[".passwordsec","Learn password safety"],
+[".cryptography","Learn cryptography concepts"],
+[".malware","Learn malware prevention and detection"],
+[".forensics","Learn digital forensics fundamentals"],
+[".bugbounty","Learn responsible bug bounty rules"],
+[".whatsappsec","Learn WhatsApp account security"],
+[".2fa","Learn two-step verification"],
+[".firewall","Learn firewall concepts"],
+[".logs","Learn defensive log review"],
+[".safecheck","Get a basic digital safety checklist"],
+[".cyberquiz","Take a cybersecurity knowledge quiz"],
+[".labguide","Plan a safe, authorized practice lab"],
+[".joke","Tell a clean joke"],
+[".meme","Create a meme caption"],
+[".quote","Share an inspirational quote"],
+[".fact","Share a general knowledge fact"],
+[".riddle","Give a riddle"],
+[".answer","Reveal a riddle answer"],
+[".coin","Flip a virtual coin"],
+[".dice","Roll a virtual die"],
+[".choose","Choose randomly from options"],
+[".pollhelp","Show how to make a poll"],
+[".remind","Create a reminder if reminders are configured"],
+[".todo","Manage a personal task list if storage is configured"],
+[".note","Save a personal note if storage is configured"],
+[".nickname","Suggest a friendly nickname"],
+[".prank","Generate a harmless funny username"],
+[".privacy","Show privacy and account-safety tips"],
+[".blockinfo","Explain how to block unwanted contacts"],
+[".reportspam","Explain how to report spam safely"],
+[".consent","Show media-sharing consent reminders"],
+[".deletehelp","Explain available message deletion options"],
+[".mutehelp","Explain chat mute options"],
+[".unmutehelp","Explain chat unmute options"],
+[".slowmode","Configure a group slow-mode reminder"],
+[".filterlist","Show configured moderation filters"],
+[".filteradd","Add a moderation filter term"],
+[".filterremove","Remove a moderation filter term"],
+[".appeal","Submit a moderation appeal"],
+[".modlog","Show moderation history to authorized admins"],
+[".botprivacy","Explain what bot data is stored"],
+[".disconnecthelp","Show safe WhatsApp device-disconnection guidance"],
+[".stickerpack","Show sticker-pack information"],
+[".emojimix","Suggest emoji combinations"],
+[".textstyle","Format text in a decorative style"],
+[".reverse","Reverse supplied text"],
+[".uppercase","Convert supplied text to uppercase"],
+[".lowercase","Convert supplied text to lowercase"],
+[".wordcount","Count words in supplied text"],
+[".charcount","Count characters in supplied text"],
+[".passwordtips","Give advice for creating strong passwords"],
+[".passphrase","Generate a safe example passphrase locally"],
+[".base64info","Explain Base64 encoding"],
+[".hashinfo","Explain cryptographic hashes"],
+[".urlinfo","Explain URL components"],
+[".portinfo","Explain common network ports"],
+[".subnethelp","Teach subnetting concepts"],
+[".macinfo","Explain MAC addresses"],
+[".vpninfo","Explain VPN concepts"],
+[".backuphelp","Explain safe backup practices"],
+[".updatehelp","Explain software update best practices"],
+[".scamcheck","Review a suspicious message for scam warning signs"],
+[".linkchecktips","Show safe link-checking practices"],
+[".emailsec","Teach email security basics"],
+[".browsersec","Teach browser security basics"],
+[".devicechecklist","Show a device security checklist"],
+[".accountchecklist","Show an account security checklist"],
+[".groupaudit","Show a group-safety checklist"],
+[".welcomecheck","Preview the configured welcome message"],
+[".goodbyecheck","Preview the configured goodbye message"],
+[".tagadmins","Mention group admins when appropriate"],
+[".tagmembers","Mention group members with permission"],
+[".groupopen","Explain group message permissions"],
+[".groupclose","Explain group announcement-only mode"],
+[".pollvote","Explain how to vote in a poll"],
+[".stickerinfo","Show supported sticker information"],
+[".mediahelp","Show permitted media feature help"],
+[".audiotext","Explain audio transcription options"],
+[".videoinfo","Show information about supplied video metadata"],
+[".imageinfo","Show information about supplied image metadata"],
+[".fileinfo","Show information about an uploaded file"],
+[".timezones","Explain time zone conversion"],
+[".calendarhelp","Show calendar and date helper information"],
+[".percentage","Calculate a percentage"],
+[".average","Calculate an average"],
+[".randomnumber","Generate a random number"],
+[".stopwatchhelp","Explain stopwatch usage"],
+[".studyplan","Create a study plan"],
+[".definition","Explain a word or term"],
+[".synonyms","Suggest synonyms for supplied text"],
+[".antonyms","Suggest antonyms for supplied text"],
+[".studybreak","Suggest a short study break activity"]
+];
+const grid=document.getElementById("commandGrid");
+function renderCommands(list){grid.innerHTML=list.map(c=>`<div class="cmd"><b>${c[0]}</b><small>${c[1]}</small></div>`).join("")}
+function filterCommands(){const q=document.getElementById("cmdSearch").value.toLowerCase();renderCommands(commands.filter(c=>c.join(" ").toLowerCase().includes(q)))}
+renderCommands(commands);
+async function refreshLiveStats(){
+  try{
+    const r=await fetch('/api/stats'); if(!r.ok) throw new Error('stats unavailable');
+    const d=await r.json();
+    const u=document.getElementById('uniqueVisitors'); if(u) u.textContent=Number(d.uniqueVisitors).toLocaleString();
+    const a=document.getElementById('activeVisitors'); if(a) a.textContent=Number(d.activeVisitors).toLocaleString();
+    const s=document.getElementById('botStatus'); if(s) s.textContent=d.whatsappConnected?'Connected':'Disconnected';
+  }catch(e){
+    const s=document.getElementById('botStatus'); if(s) s.textContent='Server unavailable';
+    const u=document.getElementById('uniqueVisitors'); if(u) u.textContent='—';
+    const a=document.getElementById('activeVisitors'); if(a) a.textContent='—';
+  }
+}
+function visitorId(){
+  let id=localStorage.getItem('iceman_visitor_id');
+  if(!id){id=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));localStorage.setItem('iceman_visitor_id',id);}
+  return id;
+}
+async function registerVisit(){
+  try{await fetch('/api/visit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorId:visitorId()})});}catch(e){}
+  refreshLiveStats();
+}
+registerVisit();
+setInterval(registerVisit,30000);
+
+</script>
+</body>
+</html>
