@@ -18,10 +18,5 @@ services:
       - key: BOT_MODE
         value: private
       - key: SESSION_DIR
-        value: /var/data/sessions
-
-    disk:
-      name: iceman-session-data
-      mountPath: /var/data
-      sizeGB: 1
-      
+        value: /opt/render/project/src/sessions
+        
