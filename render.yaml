@@ -1,27 +1,36 @@
+
 services:
   - type: web
     name: iceman-hacker-bot
     runtime: node
     plan: starter
+
     buildCommand: npm install
     startCommand: npm start
+
     healthCheckPath: /health
+
     envVars:
       - key: NODE_VERSION
-        value: 20
+        value: "20"
+
       - key: BOT_OWNER
         sync: false
+
       - key: BOT_PREFIX
-        value: .
+        value: "."
+
       - key: BOT_MODE
         value: private
+
       - key: SESSION_DIR
         value: /var/data/sessions
+
       - key: DATA_DIR
         value: /var/data/data
-      - key: AI_API_KEY
-        sync: false
+
     disk:
       name: iceman-session-data
       mountPath: /var/data
       sizeGB: 1
+      
