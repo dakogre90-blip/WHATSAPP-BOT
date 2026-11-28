@@ -22,11 +22,13 @@ app.disable("x-powered-by");
 app.use(express.json({ limit: "16kb" }));
 
 const PORT = Number(process.env.PORT || 3000);
+
+// Keep WhatsApp session storage on the persistent disk.
 const SESSION_DIR =
   process.env.SESSION_DIR || path.join(process.cwd(), "sessions");
 
-const DATA_DIR =
-  process.env.DATA_DIR || path.join(process.cwd(), "data");
+// Use a local writable folder for website statistics.
+const DATA_DIR = path.join(process.cwd(), "data");
 
 const PUBLIC_DIR = path.join(__dirname, "public");
 
@@ -37,7 +39,13 @@ const logger = pino({
   level: process.env.LOG_LEVEL || "info"
 });
 
-fs.mkdirSync(DATA_DIR, { recursive: true });
+// Create local data directory.
+try {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+} catch (err) {
+  logger.error({ err }, "Could not create data directory.");
+  process.exit(1);
+}
 
 const statsFile = path.join(DATA_DIR, "visitor-stats.json");
 
@@ -85,7 +93,8 @@ app.use(express.static(PUBLIC_DIR));
 app.get("/health", (_req, res) => {
   res.json({
     ok: true,
-    service: "iceman-hacker-bot"
+    service: "iceman-hacker-bot",
+    whatsappConnected
   });
 });
 
@@ -96,7 +105,7 @@ app.get("/api/status", (_req, res) => {
   res.json({
     online: true,
     whatsappConnected,
-    mode: process.env.BOT_MODE || "public",
+    mode: process.env.BOT_MODE || "private",
     updatedAt: new Date().toISOString(),
     uptime: Math.floor(
       (Date.now() - botStartedAt) / 1000
@@ -143,20 +152,28 @@ app.post("/api/visit", (req, res) => {
 
   if (!stats.uniqueVisitors.includes(id)) {
     stats.uniqueVisitors.push(id);
-    persistStats();
+
+    try {
+      persistStats();
+    } catch (err) {
+      logger.error({ err }, "Could not save visitor statistics.");
+      return res.status(500).json({
+        error: "Could not save visitor statistics"
+      });
+    }
   }
 
   activeVisitors.set(id, Date.now());
 
+  res.set("Cache-Control", "no-store");
   res.json({ ok: true });
 });
 
-// Pairing-code endpoint
-// Intentionally requires an authenticated admin route
-// before exposing WhatsApp pairing functionality.
+// Pairing endpoint remains disabled until secure admin
+// authentication and pairing-code handling are implemented.
 app.post("/api/pair", (_req, res) => {
   return res.status(501).json({
-    error: "Pairing endpoint is not configured yet. Connect the pairing module first."
+    error: "Secure pairing has not been configured yet."
   });
 });
 
@@ -206,9 +223,9 @@ async function startWhatsApp() {
         reconnecting = true;
 
         setTimeout(() => {
-          reconnecting = false;
-
           startWhatsApp().catch(err => {
+            reconnecting = false;
+
             logger.error(
               { err },
               "WhatsApp reconnection failed."
@@ -242,7 +259,8 @@ async function startWhatsApp() {
   });
 }
 
-app.listen(PORT, "0.0.0.0", () => {
+// Start server
+const server = app.listen(PORT, "0.0.0.0", () => {
   logger.info(
     `ICEMAN-HACKER BOT listening on port ${PORT}`
   );
@@ -254,3 +272,27 @@ app.listen(PORT, "0.0.0.0", () => {
     );
   });
 });
+
+// Graceful shutdown
+async function shutdown() {
+  logger.info("Shutting down ICEMAN-HACKER BOT...");
+
+  whatsappConnected = false;
+
+  try {
+    if (sock) {
+      sock.end(undefined);
+    }
+  } catch (err) {
+    logger.error({ err }, "WhatsApp shutdown error.");
+  }
+
+  server.close(() => {
+    process.exit(0);
+  });
+
+  setTimeout(() => process.exit(1), 10000).unref();
+}
+
+process.on("SIGTERM", shutdown);
+process.on("SIGINT", shutdown);
