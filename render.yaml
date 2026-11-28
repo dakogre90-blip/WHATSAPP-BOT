@@ -19,8 +19,6 @@ services:
         value: private
       - key: SESSION_DIR
         value: /var/data/sessions
-      - key: DATA_DIR
-        value: /var/data/data
 
     disk:
       name: iceman-session-data
